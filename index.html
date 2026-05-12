@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>论文短视频生成器 — Paper-to-Video</title>
+  <meta name="description" content="将学术论文一键转化为短视频脚本。支持抖音、小红书、B站等平台。AI 提取核心观点，自动生成分镜脚本、口播文案和视觉建议。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">🎬 论文→短视频</a>
+      <div class="nav-actions">
+        <span class="badge">免费 5次/天</span>
+        <a href="#pricing" class="btn btn-sm btn-outline">Pro ¥19/月</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+    <section class="hero">
+      <h1>论文变爆款短视频</h1>
+      <p>输入论文摘要或粘贴全文，AI 自动提取核心观点，生成适合<span class="highlight">抖音、小红书、B站、视频号</span>的短视频脚本。让学术研究被更多人看到。</p>
+    </section>
+
+    <section class="generator">
+      <div class="card">
+        <h2>📝 输入论文内容</h2>
+        
+        <div class="input-methods">
+          <button class="method-tab active" data-method="text">📄 粘贴文本</button>
+          <button class="method-tab" data-method="url">🔗 论文链接</button>
+          <button class="method-tab" data-method="title">📌 仅标题</button>
+        </div>
+
+        <div class="input-area" id="input-text">
+          <label>论文标题</label>
+          <input type="text" id="paper-title" class="text-input" placeholder="输入论文标题...">
+          <label>摘要 / 正文（粘贴越多，生成越精准）</label>
+          <textarea id="paper-content" class="text-input" rows="10" placeholder="粘贴论文摘要或正文内容...&#10;&#10;提示：内容越详细，AI 生成的短视频脚本越有料！"></textarea>
+        </div>
+
+        <div class="input-area" id="input-url" style="display:none;">
+          <label>论文链接（支持 arXiv, DOI, 学术网站）</label>
+          <input type="url" class="text-input" placeholder="https://arxiv.org/abs/... 或 https://doi.org/...">
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;">粘贴链接，AI 将尝试获取论文信息</p>
+        </div>
+
+        <div class="input-area" id="input-title" style="display:none;">
+          <label>论文标题</label>
+          <input type="text" class="text-input" placeholder="输入论文标题，AI 基于知识生成内容...">
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;">仅需标题即可，AI 将基于知识库生成（可能不完全准确）</p>
+        </div>
+
+        <!-- Platform Selection -->
+        <div class="platform-select">
+          <label>🎯 目标平台</label>
+          <div class="platform-buttons">
+            <button class="platform-btn active" data-platform="douyin">🎵 抖音 (60s)</button>
+            <button class="platform-btn" data-platform="xiaohongshu">📕 小红书 (图文)</button>
+            <button class="platform-btn" data-platform="bilibili">📺 B站 (3-5min)</button>
+            <button class="platform-btn" data-platform="wechat">💬 视频号 (60s)</button>
+            <button class="platform-btn" data-platform="youtube">▶️ YouTube (5-10min)</button>
+          </div>
+        </div>
+
+        <!-- Style -->
+        <div class="style-select">
+          <label>🎨 视频风格</label>
+          <div class="platform-buttons">
+            <button class="platform-btn active" data-style="popular">🔥 爆款科普</button>
+            <button class="platform-btn" data-style="academic">🎓 学术解读</button>
+            <button class="platform-btn" data-style="story">📖 故事讲述</button>
+            <button class="platform-btn" data-style="debate">⚡ 观点冲突</button>
+            <button class="platform-btn" data-style="tutorial">🧑‍🏫 教学演示</button>
+          </div>
+        </div>
+
+        <button id="generate-btn" class="btn btn-primary btn-lg btn-block">
+          <span id="gen-text">🚀 生成短视频脚本</span>
+          <span id="gen-spinner" class="spinner" style="display:none;"></span>
+        </button>
+      </div>
+
+      <!-- Results -->
+      <div id="results" class="results-area" style="display:none;"></div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-section">
+      <h2>🧠 三步生成爆款学术短视频</h2>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">1</div>
+          <h3>输入论文</h3>
+          <p>粘贴摘要或全文，AI提取核心发现、方法和意义</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">2</div>
+          <h3>选择平台</h3>
+          <p>抖音60秒、B站深度解读、小红书图文...AI适配各平台调性</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">3</div>
+          <h3>一键出片</h3>
+          <p>完整分镜脚本 + 口播文案 + 视觉建议 + 字幕时间轴</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+      <h2>💰 定价</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>🆓 免费</h3>
+          <div class="price">¥0</div>
+          <ul>
+            <li>每天 5 次生成</li>
+            <li>支持所有平台</li>
+            <li>基础脚本格式</li>
+          </ul>
+          <button class="btn btn-outline btn-block" onclick="document.querySelector('.generator').scrollIntoView()">开始使用</button>
+        </div>
+        <div class="pricing-card pricing-card-pro">
+          <div class="pro-badge">推荐</div>
+          <h3>⭐ Pro</h3>
+          <div class="price">¥19<span class="price-unit">/月</span></div>
+          <ul>
+            <li><strong>无限次</strong>生成</li>
+            <li>全部 5 种视频风格</li>
+            <li>完整分镜脚本+字幕</li>
+            <li>导出 Markdown/PDF</li>
+            <li>历史记录保存</li>
+          </ul>
+          <button class="btn btn-primary btn-block" onclick="alert('即将上线！')">即将上线</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>论文短视频生成器 — 让每一篇论文都有机会成为爆款</p>
+    <p><a href="https://github.com/JingSun-TR/paper-to-video">GitHub</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
